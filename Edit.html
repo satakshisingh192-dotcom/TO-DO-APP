@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Edit page</title>
+  <link rel="stylesheet" href="edit-styles/headerEdit.css">
+  <link rel="stylesheet" href="edit-styles/edit.css">
+
+</head>
+
+<body>
+  <div class="edit-container">
+    <div class="scallop top"></div>
+    <div class="scallop bottom"></div>
+    <div class="scallop left"></div>
+    <div class="scallop right"></div>
+    <div class="editHeader">
+      <button class="back-but">Back to Task</button>
+      <div class="edit-title">
+
+        <h1 class="ribbon-heading">Edit Task</h1>
+        <h3 class="subtitle">Make your fav changes &hearts;</h3>
+      </div>
+      <img src="img/flower.jpg" class="flowerT">
+
+    </div>
+    <div class="search">
+      <div id="cont2">
+        <h3>Old Task :</h3>
+      </div>
+
+      <div class="taskEdit">
+        <h3>Edit task :</h3>
+
+        <input class="editInput" type="text" placeholder="Edit your task">
+
+      </div>
+
+      <button class="saveBut">
+        Save
+        <div class="tooltips">Save the changes</div>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    const editInput = document.querySelector(".editInput");
+    const saveBut = document.querySelector(".saveBut");
+    const backBut = document.querySelector(".back-but");
+    const editContainer = document.getElementById("cont2");
+    const divEdit = document.createElement("div");
+    divEdit.classList.add("div2");
+
+
+
+    backBut.addEventListener("click", () => {
+      window.location.href = "index.html";
+    })
+
+    const oldTask = localStorage.getItem("taskToEdit") || "";
+    /*editInput.value = oldTask;*/
+
+
+    para2 = document.createElement("p");
+    para2.textContent = oldTask;
+    para2.classList.add('para2')
+    divEdit.appendChild(para2);
+    editContainer.appendChild(divEdit);
+
+    saveBut.addEventListener("click", () => {
+      const editedTask = editInput.value;
+      if (editedTask === "") {
+        alert("task cannot be empty");
+        return;
+
+      }
+
+      localStorage.setItem("taskToEdit", editedTask);
+      window.location.href = "index.html";
+    });
+
+
+
+  </script>
+</body>
+
+</html>

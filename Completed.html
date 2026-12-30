@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Completed page</title>
+
+  <link rel="stylesheet" href="complete-styles/completed.css">
+  <link rel="stylesheet" href="complete-styles/headerComp.css">
+</head>
+
+<body>
+  <div class=completed-container>
+    <div class="header-cont">
+      <button class="back-but">Back To Main Page</button>
+
+      <div class="completed-title">
+
+
+        <h1 class="title">Completed Task</h1>
+        <div class="subtitle">Small steps make big progress &hearts;</div>
+
+      </div>
+      <div class="flower-cont">
+
+        <img class="flower-icon" src="img/flower.jpg">
+      </div>
+      <img src="img/flower2.png" class="flower2">
+    </div>
+
+    <div id="completedList">
+      <div id="completed-empty"
+        style="display: none; text-align: center; padding: 20px; font-size: 18px; color: #583030; font-family: Dancing Script, cursive;">
+        <p>Oops! No completed tasks yet.</p>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    const backbut = document.querySelector('.back-but');
+    backbut.addEventListener("click", () => {
+      window.location.href = "index.html";
+    })
+
+    const completedTask = JSON.parse(localStorage.getItem("completedTask")) || [];
+    const completedList = document.getElementById("completedList");
+
+    completedTask.forEach((task, index) => {
+      const taskDates = JSON.parse(localStorage.getItem('taskDates')) || [];
+      const date = document.createElement('small');
+      if (!taskDates[index]) {
+        taskDates[index] = new Date().toLocaleString();
+        localStorage.setItem('taskDates', JSON.stringify(taskDates));
+      }
+      date.textContent = taskDates[index] || '';
+      date.classList.add('task-date');
+
+      const div = document.createElement("div");
+      div.classList.add("div");
+
+      const p = document.createElement("p");
+      p.textContent = task;
+      p.classList.add('para');
+      const delBut = document.createElement("button");
+      delBut.textContent = "Delete";
+      div.appendChild(p);
+      div.appendChild(date);
+      div.appendChild(delBut);
+      completedList.appendChild(div);
+      delBut.addEventListener("click", () => {
+        completedTask.splice(index, 1);
+        const taskDates = JSON.parse(localStorage.getItem('taskDates')) || [];
+        taskDates.splice(index, 1);
+        localStorage.setItem('taskDates', JSON.stringify(taskDates));
+        localStorage.setItem("completedTask", JSON.stringify(completedTask));
+        div.remove();
+        checkEmptyMessage();
+      });
+    })
+    function checkEmptyMessage() {
+      const emptyMessage = document.getElementById('completed-empty');
+      if (!completedList || completedList.children.length <= 1) {
+        emptyMessage.style.display = 'block';
+      } else {
+        emptyMessage.style.display = 'none';
+      }
+    }
+    checkEmptyMessage();
+  </script>
+
+</body>
+
+</html>

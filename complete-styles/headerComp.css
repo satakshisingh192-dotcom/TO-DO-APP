@@ -1,0 +1,87 @@
+.header-cont {
+  display: flex;
+  flex-direction: row;
+  gap: 100px;
+  align-items: center;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1400px;
+
+
+}
+
+.link {
+  align-items: center;
+  display: inline-flex;
+  color: white;
+  background-color: rgba(101, 67, 33, 1);
+  border-radius: 20px;
+
+  padding: 10px;
+
+}
+
+.back-but {
+
+  background-color: rgba(101, 67, 33, 1);
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 20px;
+  margin-left: 20px;
+
+
+}
+
+.completed-title {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+
+
+
+
+}
+
+.subtitle {
+  margin: 0;
+  margin-top: -10px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  color: darkslateblue
+}
+
+.title {
+
+
+  color: blanchedalmond;
+  background-color: rgba(101, 67, 33, 1);
+  padding: 17px;
+  border-radius: 30px;
+  font-family: cursive;
+}
+
+
+
+.flower-icon {
+  width: 50px;
+  position: absolute;
+  box-sizing: border-box;
+  max-width: 15%;
+
+  right: 15px;
+  top: 40px;
+
+
+}
+
+.flower2 {
+  width: 180px;
+  position: absolute;
+  bottom: -90px;
+  right: -50px;
+
+}

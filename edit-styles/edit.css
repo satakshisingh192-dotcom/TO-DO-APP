@@ -1,0 +1,101 @@
+.search {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 29px;
+
+
+}
+
+#cont2 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+
+
+}
+
+.para2 {
+  color: #6F3518;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: 16px;
+  border-style: dashed;
+  padding: 10px;
+  border-color: black;
+  background-color: aqua;
+
+}
+
+.taskEdit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+
+}
+
+.editInput {
+  padding: 10px;
+  font-size: 15px;
+  border-color: black;
+  border-style: dotted;
+  background-color: aqua;
+  color: #55260f;
+  border-radius: 10px;
+
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+
+
+.editInput[type="text"] {
+  width: 400px;
+
+}
+
+.editInput::placeholder {
+  color: black;
+}
+
+.saveBut {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: 18px;
+  color: #55260f;
+  background-color: aqua;
+  border: none;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 20px;
+  padding-right: 20px;
+  border-radius: 40px;
+  border-style: solid;
+  transition: opacity 0.15s;
+  position: relative;
+  transition: opacity 0.15s;
+
+
+}
+
+.saveBut:hover {
+  opacity: 0.8;
+}
+
+.saveBut:active {
+  opacity: 0.6;
+  background-color: rgb(111, 255, 255);
+}
+
+.tooltips {
+  position: absolute;
+  opacity: 0;
+  white-space: nowrap;
+  top: 50px;
+  color: gray;
+  font-size: 14px;
+}
+
+.saveBut:hover .tooltips {
+  opacity: 1;
+}

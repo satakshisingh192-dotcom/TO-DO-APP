@@ -1,0 +1,131 @@
+.heading {
+
+  font-size: 40px;
+  margin-top: 0;
+  font-weight: bold;
+  background-color: rgba(101, 67, 33, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-family: 'Dancing Script';
+  position: sticky;
+  top: 0;
+  width: 100%;
+  box-sizing: border-box;
+
+
+  z-index: 1000;
+
+
+
+
+
+
+
+
+
+}
+
+.heading h1 {
+  font-size: clamp(22px, 4vw, 45px);
+  text-align: center;
+
+}
+
+.to-do-icon {
+  width: 60px;
+  margin-right: 10px;
+
+}
+
+
+.input-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 150px;
+  width: 90%;
+  max-width: 800px;
+  margin: 30px auto;
+
+
+}
+
+.input-header input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.input-header button {
+  padding: 12px 20px;
+  white-space: nowrap;
+
+}
+
+.search {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-right: 300px;
+  padding-top: 10px;
+  padding-bottom: 9px;
+  border: 2px solid black;
+  color: rgb(27, 29, 29);
+  transition: opacity 0.15s;
+  font-size: 16px;
+
+}
+
+.search::placeholder {
+  font-size: 16px;
+  color: black;
+}
+
+.enter-button:hover {
+  background-color: rgb(226, 113, 38);
+
+}
+
+.enter-button:active {
+  background-color: lightgrey;
+  opacity: 0.8px;
+}
+
+.enter-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 5px;
+  padding: 12px;
+  color: black;
+  background-color: rgb(176, 77, 11);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: white;
+  position: relative;
+
+}
+
+.enter-tooltip {
+  font-family: roboto, arial;
+  position: absolute;
+  background-color: rgb(232, 153, 100);
+  color: white;
+  padding: 4px 8px 4px 8px;
+  border-radius: 2px;
+  font-size: 12px;
+  bottom: -30px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+  white-space: nowrap;
+
+}
+
+.enter-button:hover .enter-tooltip {
+  opacity: 1;
+}
